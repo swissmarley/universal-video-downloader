@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SegmentList addressing with explicit segment URLs, plus BaseURL inheritance. -->
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" mediaPresentationDuration="PT6.0S" minBufferTime="PT2.0S">
+  <BaseURL>../media/dash-number/</BaseURL>
+  <Period id="0" start="PT0S">
+    <AdaptationSet id="0" contentType="video" mimeType="video/mp4">
+      <Representation id="0" codecs="avc1.4d400c" bandwidth="150000" width="320" height="180">
+        <SegmentList timescale="1000" duration="2000">
+          <Initialization sourceURL="init-stream0.m4s" />
+          <SegmentURL media="chunk-stream0-00001.m4s" />
+          <SegmentURL media="chunk-stream0-00002.m4s" />
+          <SegmentURL media="chunk-stream0-00003.m4s" />
+        </SegmentList>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="1" contentType="audio" mimeType="audio/mp4">
+      <Representation id="1" codecs="mp4a.40.2" bandwidth="48000">
+        <SegmentList timescale="1000" duration="2000">
+          <Initialization sourceURL="init-stream1.m4s" />
+          <SegmentURL media="chunk-stream1-00001.m4s" />
+          <SegmentURL media="chunk-stream1-00002.m4s" />
+          <SegmentURL media="chunk-stream1-00003.m4s" />
+          <SegmentURL media="chunk-stream1-00004.m4s" />
+        </SegmentList>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>

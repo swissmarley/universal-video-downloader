@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Opaque URL test page</title>
+  </head>
+  <body>
+    <h1>A video behind a URL with no file extension</h1>
+    <!-- The query string stands in for a signed token and must never show up in filenames or logs. -->
+    <video id="v" src="/opaque/video?id=42&amp;token=SECRET-TOKEN-123" controls muted preload="auto" width="320" height="180"></video>
+  </body>
+</html>

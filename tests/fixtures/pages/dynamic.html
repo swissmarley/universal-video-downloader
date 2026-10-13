@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dynamic video test page</title>
+  </head>
+  <body>
+    <h1>A player that is inserted by script after the page has loaded</h1>
+    <div id="mount"></div>
+    <script>
+      // ?delay=<ms> controls when the player appears (default 1200 ms).
+      const delay = Number(new URLSearchParams(location.search).get('delay') ?? 1200);
+      setTimeout(() => {
+        const video = document.createElement('video');
+        video.id = 'late';
+        video.muted = true;
+        video.preload = 'auto';
+        video.controls = true;
+        video.width = 320;
+        video.height = 180;
+        video.src = '../media/sample-b.mp4';
+        document.getElementById('mount').append(video);
+        document.body.dataset.inserted = 'true';
+      }, delay);
+    </script>
+  </body>
+</html>

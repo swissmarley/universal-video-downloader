@@ -1,0 +1,36 @@
+{
+  "name": "universal-video-downloader",
+  "version": "1.0.0",
+  "description": "Chrome extension (Manifest V3) that discovers videos on a page and downloads accessible media as valid MP4 when technically possible.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:e2e": "node scripts/build.mjs --e2e",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node scripts/build.mjs && node scripts/build.mjs --e2e && playwright test",
+    "test:all": "npm run typecheck && npm test && npm run test:e2e",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "clean:sidecars": "node scripts/clean-sidecars.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "^1.61.4"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@playwright/test": "1.62.0",
+    "@types/chrome": "^0.3.5",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.4"
+  }
+}

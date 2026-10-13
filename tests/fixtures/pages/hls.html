@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HLS stream test page</title>
+  </head>
+  <body>
+    <h1>A script-driven HLS player</h1>
+    <video id="v" muted width="320" height="180"></video>
+    <script>
+      // Behaves like a Media Source Extensions player: the video element only has a blob:
+      // URL, while the script fetches the playlists and the first segments itself.
+      const video = document.getElementById('v');
+      video.src = URL.createObjectURL(new MediaSource());
+      (async () => {
+        await fetch('../media/hls-ts/master.m3u8').then((r) => r.text());
+        await fetch('../media/hls-ts/v0/index.m3u8').then((r) => r.text());
+        await fetch('../media/hls-ts/v0/seg000.ts').then((r) => r.arrayBuffer());
+        document.body.dataset.loaded = 'true';
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-TARGETDURATION:2
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-PLAYLIST-TYPE:VOD
+#EXT-X-KEY:METHOD=SAMPLE-AES,URI="skd://fixture-content-id",KEYFORMAT="com.apple.streamingkeydelivery",KEYFORMATVERSIONS="1"
+#EXT-X-MAP:URI="../media/hls-fmp4/video/init_1.mp4"
+#EXTINF:2.000000,
+../media/hls-fmp4/video/seg000.m4s
+#EXTINF:2.000000,
+../media/hls-fmp4/video/seg001.m4s
+#EXT-X-ENDLIST

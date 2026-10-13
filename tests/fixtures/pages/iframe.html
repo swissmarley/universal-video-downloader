@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cross-origin iframe test page</title>
+  </head>
+  <body>
+    <h1>A player embedded from another origin</h1>
+    <div id="mount"></div>
+    <script>
+      // ?embed=<absolute url of embed.html on another origin>
+      const src = new URLSearchParams(location.search).get('embed');
+      const frame = document.createElement('iframe');
+      frame.src = src;
+      frame.width = 480;
+      frame.height = 270;
+      frame.setAttribute('allowfullscreen', '');
+      frame.setAttribute('allow', 'autoplay; fullscreen');
+      document.getElementById('mount').append(frame);
+    </script>
+  </body>
+</html>

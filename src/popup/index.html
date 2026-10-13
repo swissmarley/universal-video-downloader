@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Universal Video Downloader</title>
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="styles/popup.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead__row">
+        <img class="masthead__logo" src="../icons/icon-48.png" alt="" width="24" height="24" />
+        <h1 class="masthead__name">Universal Video Downloader</h1>
+        <button class="btn btn--quiet masthead__settings" id="open-settings" type="button">Settings</button>
+      </div>
+      <p class="masthead__page" id="page-label"></p>
+
+      <button class="btn btn--primary scan" id="scan" type="button">Scan page</button>
+
+      <div class="summary" id="summary" hidden>
+        <div class="summary__bar" id="summary-bar" role="img" aria-label="Scan results by status"></div>
+        <ul class="summary__legend" id="summary-legend"></ul>
+      </div>
+
+      <p class="status-line" id="status-line" role="status" aria-live="polite"></p>
+    </header>
+
+    <main class="results" id="results">
+      <section class="notice" id="notice" hidden>
+        <p class="notice__message" id="notice-message"></p>
+        <p class="notice__suggestion" id="notice-suggestion"></p>
+        <details class="notice__details" id="notice-details" hidden>
+          <summary>Technical details</summary>
+          <p id="notice-detail"></p>
+        </details>
+      </section>
+
+      <ul class="list" id="list" aria-label="Detected videos"></ul>
+
+      <section class="empty" id="empty" hidden>
+        <p class="empty__title" id="empty-title"></p>
+        <p class="empty__body" id="empty-body"></p>
+      </section>
+
+      <section class="downloads" id="other-downloads" hidden>
+        <h2 class="downloads__title">Other downloads</h2>
+        <ul class="downloads__list" id="other-downloads-list"></ul>
+      </section>
+
+      <ul class="notes" id="notes" hidden></ul>
+    </main>
+
+    <footer class="footer">
+      <section class="access" id="access" hidden>
+        <p class="access__text">
+          Detection is limited to what this page itself contains. To also find streaming players and videos embedded from other sites, allow access to all
+          sites.
+        </p>
+        <button class="btn" id="grant-access" type="button">Allow access to all sites</button>
+      </section>
+      <p class="footer__legal">You are responsible for having the right to download a video. Protected (DRM) content is never downloaded.</p>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

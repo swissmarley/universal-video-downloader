@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HLS fragmented MP4 test page</title>
+  </head>
+  <body>
+    <h1>HLS with fragmented MP4 segments and a separate audio rendition</h1>
+    <script>
+      (async () => {
+        await fetch('../media/hls-fmp4/master.m3u8').then((r) => r.text());
+        await fetch('../media/hls-fmp4/video/index.m3u8').then((r) => r.text());
+        await fetch('../media/hls-fmp4/audio/index.m3u8').then((r) => r.text());
+        await fetch('../media/hls-fmp4/video/init_1.mp4').then((r) => r.arrayBuffer());
+        document.body.dataset.loaded = 'true';
+      })();
+    </script>
+  </body>
+</html>

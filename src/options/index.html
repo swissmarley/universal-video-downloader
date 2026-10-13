@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Universal Video Downloader settings</title>
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__head">
+        <img src="../icons/icon-128.png" alt="" width="40" height="40" class="page__logo" />
+        <div>
+          <h1 class="page__title">Universal Video Downloader</h1>
+          <p class="page__version" id="version"></p>
+        </div>
+      </header>
+
+      <p class="lede">
+        Open a page with a video, select the extension's icon and choose Scan page. Each source it finds is marked with what can be done with it.
+      </p>
+
+      <section class="section" aria-labelledby="legend-title">
+        <h2 id="legend-title">What the colours mean</h2>
+        <ul class="legend">
+          <li data-status="direct">
+            <strong>Ready to download</strong>
+            <span>A complete MP4 file. The browser downloads it as it is.</span>
+          </li>
+          <li data-status="requires-assembly">
+            <strong>Stream, assembled into MP4</strong>
+            <span>An HLS or DASH stream. Its segments are fetched and joined into one MP4, without re-encoding.</span>
+          </li>
+          <li data-status="requires-conversion">
+            <strong>Other format, can be converted</strong>
+            <span>A complete file such as WebM or MOV. It can be repackaged as MP4 or downloaded in its original format.</span>
+          </li>
+          <li data-status="investigate">
+            <strong>Not verified</strong>
+            <span>Something that looks like a video was found, but it could not be confirmed as a complete, downloadable file.</span>
+          </li>
+          <li data-status="unsupported">
+            <strong>Can't be downloaded</strong>
+            <span>Protected (DRM) or encrypted content, live streams, or sources the extension cannot reach. The reason is shown with each one.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="downloads-title">
+        <h2 id="downloads-title">Downloads</h2>
+
+        <div class="field">
+          <label for="preferredQuality">Preferred quality for streams</label>
+          <select id="preferredQuality" data-setting="preferredQuality">
+            <option value="highest">Highest available</option>
+            <option value="1080">Up to 1080p</option>
+            <option value="720">Up to 720p</option>
+            <option value="480">Up to 480p</option>
+            <option value="lowest">Lowest available</option>
+          </select>
+          <p class="field__hint">Chosen by default when a stream offers several qualities. You can still pick another one for each download.</p>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" data-setting="askWhereToSave" />
+          <span>
+            <strong>Ask where to save each file</strong>
+            <span class="check__hint">Otherwise files go to the browser's download folder.</span>
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" data-setting="includeResolutionInFilename" />
+          <span>
+            <strong>Add the resolution to file names</strong>
+            <span class="check__hint">For example <code>cooking_basics_1080p.mp4</code>.</span>
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" data-setting="preferCompatibleCodecs" />
+          <span>
+            <strong>Prefer H.264 + AAC when converting files to MP4</strong>
+            <span class="check__hint"
+              >Makes re-encoding the preselected choice for WebM, MKV and similar files, so the MP4 plays in every player. It is slower and loses a
+              little quality. When off, the original codecs are kept (fast and lossless). Both choices are always offered, and streams are never
+              re-encoded.</span
+            >
+          </span>
+        </label>
+      </section>
+
+      <section class="section" aria-labelledby="detection-title">
+        <h2 id="detection-title">Detection</h2>
+
+        <label class="check">
+          <input type="checkbox" data-setting="watchForChanges" />
+          <span>
+            <strong>Keep looking for two minutes after a scan</strong>
+            <span class="check__hint">Catches players that load later or only after you press play. Watching stops by itself.</span>
+          </span>
+        </label>
+
+        <div class="access">
+          <h3>Site access</h3>
+          <p id="access-status" class="access__status" role="status" aria-live="polite"></p>
+          <p>
+            By default the extension can only look at the tab you invoke it on, and only at that page's own content. That is enough for ordinary video files.
+          </p>
+          <p>Allowing access to all sites adds three things:</p>
+          <ul>
+            <li>Streaming players are detected by observing the addresses and types of media requests. Response contents are never read.</li>
+            <li>Players embedded from other sites (iframes) are scanned too.</li>
+            <li>Stream segments can be fetched from servers that only accept requests from their own site.</li>
+          </ul>
+          <p>Nothing is sent anywhere: detection and conversion happen on this computer, and no browsing history is kept.</p>
+          <div class="access__buttons">
+            <button class="btn btn--primary" id="grant" type="button">Allow access to all sites</button>
+            <button class="btn" id="revoke" type="button">Remove access</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">Troubleshooting</h2>
+        <label class="check">
+          <input type="checkbox" data-setting="debugLogging" />
+          <span>
+            <strong>Developer logging</strong>
+            <span class="check__hint"
+              >Writes detailed messages to the extension's consoles. Addresses are always shortened so that access tokens never appear in logs.</span
+            >
+          </span>
+        </label>
+        <p class="field__hint">
+          To read the logs, open <code>chrome://extensions</code>, turn on Developer mode, and select “service worker” under this extension.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="limits-title">
+        <h2 id="limits-title">Limits and your responsibility</h2>
+        <ul class="plain">
+          <li>DRM-protected and encrypted videos are not downloaded, and the extension does not try to get around any protection, sign-in or paywall.</li>
+          <li>Live streams are not recorded.</li>
+          <li>Not every video on the web can be saved. When one cannot, the list says why.</li>
+          <li>
+            You are responsible for complying with copyright law and with the terms of the sites you use. Only download videos you have the right to keep.
+          </li>
+        </ul>
+      </section>
+
+      <p class="saved" id="saved" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

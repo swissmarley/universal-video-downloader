@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MPD xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="urn:mpeg:dash:schema:mpd:2011"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	xsi:schemaLocation="urn:mpeg:DASH:schema:MPD:2011 http://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-DASH_schema_files/DASH-MPD.xsd"
+	profiles="urn:mpeg:dash:profile:isoff-live:2011"
+	type="static"
+	mediaPresentationDuration="PT6.0S"
+	maxSegmentDuration="PT2.0S"
+	minBufferTime="PT4.0S">
+	<ProgramInformation>
+	</ProgramInformation>
+	<ServiceDescription id="0">
+	</ServiceDescription>
+	<Period id="0" start="PT0.0S">
+		<AdaptationSet id="0" contentType="video" startWithSAP="1" segmentAlignment="true" bitstreamSwitching="true" frameRate="15/1" maxWidth="320" maxHeight="180" par="16:9">
+			<Representation id="0" mimeType="video/mp4" codecs="avc1.4d400c" bandwidth="150000" width="320" height="180" sar="1:1">
+				<BaseURL>manifest-stream0.mp4</BaseURL>
+				<SegmentList timescale="1000000" duration="2000000" startNumber="1">
+					<Initialization range="0-791" />
+					<SegmentURL mediaRange="792-32358" indexRange="792-843" />
+					<SegmentURL mediaRange="32359-74522" indexRange="32359-32410" />
+					<SegmentURL mediaRange="74523-111561" indexRange="74523-74574" />
+				</SegmentList>
+			</Representation>
+		</AdaptationSet>
+		<AdaptationSet id="1" contentType="audio" startWithSAP="1" segmentAlignment="true" bitstreamSwitching="true">
+			<Representation id="1" mimeType="audio/mp4" codecs="mp4a.40.2" bandwidth="48000" audioSamplingRate="44100">
+				<AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="2" />
+				<BaseURL>manifest-stream1.mp4</BaseURL>
+				<SegmentList timescale="1000000" duration="2000000" startNumber="1">
+					<Initialization range="0-727" />
+					<SegmentURL mediaRange="728-12425" indexRange="728-779" />
+					<SegmentURL mediaRange="12426-24957" indexRange="12426-12477" />
+					<SegmentURL mediaRange="24958-37613" indexRange="24958-25009" />
+					<SegmentURL mediaRange="37614-38547" indexRange="37614-37665" />
+				</SegmentList>
+			</Representation>
+		</AdaptationSet>
+	</Period>
+</MPD>

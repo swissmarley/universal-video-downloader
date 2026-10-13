@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Protected streams test page</title>
+  </head>
+  <body>
+    <h1>Streams that must be refused</h1>
+    <script>
+      (async () => {
+        await fetch('../manifests/hls-aes128.m3u8').then((r) => r.text());
+        await fetch('../manifests/hls-fairplay.m3u8').then((r) => r.text());
+        await fetch('../manifests/dash-drm.mpd').then((r) => r.text());
+        await fetch('../manifests/hls-live.m3u8').then((r) => r.text());
+        document.body.dataset.loaded = 'true';
+      })();
+    </script>
+  </body>
+</html>

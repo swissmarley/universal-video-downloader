@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DASH stream test page</title>
+  </head>
+  <body>
+    <h1>A script-driven MPEG-DASH player</h1>
+    <video id="v" muted width="320" height="180"></video>
+    <script>
+      const video = document.getElementById('v');
+      video.src = URL.createObjectURL(new MediaSource());
+      (async () => {
+        await fetch('../media/dash-timeline/manifest.mpd').then((r) => r.text());
+        await fetch('../media/dash-timeline/init-stream0.m4s').then((r) => r.arrayBuffer());
+        await fetch('../media/dash-timeline/chunk-stream0-00001.m4s').then((r) => r.arrayBuffer());
+        document.body.dataset.loaded = 'true';
+      })();
+    </script>
+  </body>
+</html>

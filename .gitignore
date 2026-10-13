@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-e2e/
+release/
+test-results/
+playwright-report/
+.e2e-profile/
+coverage/
+*.log
+
+# macOS metadata. The project may live on an exFAT/FAT volume where macOS
+# writes an AppleDouble "._name" sidecar next to every file.
+._*
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes

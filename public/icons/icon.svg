@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- A download arrow over a strip of colour bars: one hue per download status. -->
+  <defs>
+    <clipPath id="tile"><rect width="128" height="128" rx="28" /></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="128" height="128" fill="#15181d" />
+    <rect x="0" y="94" width="32" height="34" fill="#3fc27f" />
+    <rect x="32" y="94" width="32" height="34" fill="#35b6d3" />
+    <rect x="64" y="94" width="32" height="34" fill="#8f8cf5" />
+    <rect x="96" y="94" width="32" height="34" fill="#e2aa35" />
+    <path d="M54 18h20v30h20L64 80 34 48h20z" fill="#ffffff" />
+  </g>
+</svg>
