@@ -4,6 +4,7 @@
   "description": "Chrome extension (Manifest V3) that discovers videos on a page and downloads accessible media as valid MP4 when technically possible.",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "engines": {
     "node": ">=20"
   },

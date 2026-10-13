@@ -173,6 +173,10 @@ sidecar next to nearly every file. The build, the test runners, the fixture serv
 the packaging script all ignore them, and the build deletes them from `dist/`. They are
 also in `.gitignore`. To tidy the working tree, run `npm run clean:sidecars`.
 
+## Licence
+
+MIT. See [LICENSE](LICENSE).
+
 ## Third-party software
 
 - [Mediabunny](https://github.com/Vanilagy/mediabunny) (MPL-2.0) for demuxing and muxing.
